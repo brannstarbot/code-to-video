@@ -1,3 +1,4 @@
+import os
 import shutil
 import subprocess
 import tempfile
@@ -78,7 +79,7 @@ def render_video(code: str, language: str = "auto", aspect: str = "16:9", chars_
 
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         tmp_dir = Path(tmp)
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
         try:
             page = browser.new_page(viewport={"width": width, "height": height})
             entries = []

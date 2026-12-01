@@ -16,7 +16,7 @@ input, select { margin-left: .5rem; }
 <body>
 <h1>code-to-video</h1>
 <form method="post" action="/render">
-  <label>Kode<textarea name="code" required maxlength="%d"></textarea></label>
+  <label>Kode<textarea name="code" required maxlength="__MAX__"></textarea></label>
   <label>Bahasa <input name="language" value="auto"></label>
   <label>Format
     <select name="aspect">
@@ -30,7 +30,7 @@ input, select { margin-left: .5rem; }
   </label>
   <p><button type="submit">Buat video</button></p>
 </form>
-</body></html>""" % MAX_CHARS
+</body></html>""".replace("__MAX__", str(MAX_CHARS))
 
 
 @app.get("/", response_class=HTMLResponse)

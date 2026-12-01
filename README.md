@@ -22,6 +22,8 @@ playwright install chromium
 uvicorn app.main:app --reload
 ```
 
+Kalau Playwright tidak bisa mengunduh Chromium, isi `CHROME_PATH` dengan path Chrome yang sudah terpasang, misalnya `CHROME_PATH=/usr/bin/google-chrome`.
+
 Buka http://localhost:8000, tempel kode, pilih format (16:9, 9:16, atau 1:1), lalu klik **Buat video**.
 
 Video hasil render disimpan di folder `outputs/`.
